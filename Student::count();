@@ -1,0 +1,29 @@
+[90m= [39m[34;4mIlluminate\Database\Eloquent\Collection[39;24m {#8635
+    [34mall[39m: [
+      [34;4mApp\Models\Student[39;24m {#8255
+        [34mid[39m: [35m11[39m,
+        [34mname[39m: [32m"[39m[32mfkaa[39m[32m"[39m,
+        [34memail[39m: [32m"[39m[32mff@gmail.com[39m[32m"[39m,
+      },
+      [34;4mApp\Models\Student[39;24m {#8256
+        [34mid[39m: [35m10[39m,
+        [34mname[39m: [32m"[39m[32mkkk[39m[32m"[39m,
+        [34memail[39m: [32m"[39m[32mdd@gmail.com[39m[32m"[39m,
+      },
+      [34;4mApp\Models\Student[39;24m {#8257
+        [34mid[39m: [35m9[39m,
+        [34mname[39m: [32m"[39m[32moooo[39m[32m"[39m,
+        [34memail[39m: [32m"[39m[32mkkk@gmail.com[39m[32m"[39m,
+      },
+      [34;4mApp\Models\Student[39;24m {#8258
+        [34mid[39m: [35m8[39m,
+        [34mname[39m: [32m"[39m[32moooo[39m[32m"[39m,
+        [34memail[39m: [32m"[39m[32moo@gmail.com[39m[32m"[39m,
+      },
+      [34;4mApp\Models\Student[39;24m {#8259
+        [34mid[39m: [35m7[39m,
+        [34mname[39m: [32m"[39m[32mkkk[39m[32m"[39m,
+        [34memail[39m: [32m"[39m[32mkk@fmai.com[39m[32m"[39m,
+      },
+    ],
+  }
