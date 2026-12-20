@@ -1,31 +1,48 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
-
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
-        <input type="search" id="student-search" placeholder="Search students...">
+    <div class="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+            <h1 class="text-2xl font-semibold text-gray-900">Students</h1>
+            <p class="mt-1 text-sm text-gray-500">Search the student list and move through it page by page.</p>
+        </div>
+        <a href="{{ route('students.create') }}"
+           class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+            Create Student
+        </a>
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="rounded-lg border border-gray-200 bg-white shadow-sm">
+        <div class="border-b border-gray-200 p-4">
+            <label for="student-search" class="mb-1 block text-sm font-medium text-gray-700">Search Students</label>
+            <input type="search" id="student-search" placeholder="Search students..."
+                   class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 sm:max-w-sm">
+        </div>
 
-    <div id="student-pagination">
-        <button type="button" id="student-previous" class="btn" disabled>Previous</button>
-        <span id="student-page">Page 1</span>
-        <button type="button" id="student-next" class="btn">Next</button>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-left text-sm">
+                <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
+                    <tr>
+                        <th class="whitespace-nowrap px-4 py-3 font-medium">ID</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-medium">Name</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-medium">Email</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-medium">Phone</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-medium">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body" class="divide-y divide-gray-200">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
+
+        <div id="student-pagination"
+             class="flex items-center justify-between gap-3 border-t border-gray-200 px-4 py-3">
+            <button type="button" id="student-previous"
+                    class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-blue-600"
+                    disabled>Previous</button>
+            <span id="student-page" class="text-sm font-medium text-gray-600">Page 1</span>
+            <button type="button" id="student-next"
+                    class="inline-flex cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-blue-600">Next</button>
+        </div>
     </div>
 
     <script>
@@ -50,27 +67,32 @@
         // Turn the JSON students into table rows
         function renderStudents(data) {
             if (data.students.length === 0) {
-                return '<tr><td colspan="5">No students found.</td></tr>';
+                return '<tr><td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td></tr>';
             }
 
             let studentTableRows = '';
 
             data.students.forEach(student => {
                 studentTableRows += `
-                <tr>
-                    <td>${student.id}</td>
-                    <td>${escapeHtml(student.name)}</td>
-                    <td>${escapeHtml(student.email)}</td>
-                    <td>${escapeHtml(student.phone)}</td>
-                    <td>
-                        <a href="/students/${student.id}">View</a>
-                        <a href="/students/${student.id}/edit">Edit</a>
-                        <form action="/students/${student.id}" method="POST" style="display:inline"
-                              onsubmit="return confirm('Are you sure you want to delete this record?')">
-                            <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
-                            <input type="hidden" name="_method" value="DELETE">
-                            <button type="submit" class="btn">Delete</button>
-                        </form>
+                <tr class="hover:bg-gray-50">
+                    <td class="whitespace-nowrap px-4 py-3 text-gray-500">${student.id}</td>
+                    <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">${escapeHtml(student.name)}</td>
+                    <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.email)}</td>
+                    <td class="whitespace-nowrap px-4 py-3">${escapeHtml(student.phone)}</td>
+                    <td class="whitespace-nowrap px-4 py-3">
+                        <div class="flex items-center gap-3">
+                            <a href="/students/${student.id}"
+                               class="font-medium text-blue-600 hover:text-blue-800 hover:underline">View</a>
+                            <a href="/students/${student.id}/edit"
+                               class="font-medium text-blue-600 hover:text-blue-800 hover:underline">Edit</a>
+                            <form action="/students/${student.id}" method="POST" class="inline"
+                                  onsubmit="return confirm('Are you sure you want to delete this record?')">
+                                <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
+                                <input type="hidden" name="_method" value="DELETE">
+                                <button type="submit"
+                                        class="cursor-pointer rounded-md bg-red-600 px-3 py-1 text-xs font-medium text-white hover:bg-red-700">Delete</button>
+                            </form>
+                        </div>
                     </td>
                 </tr>`;
             });
@@ -125,7 +147,7 @@
                     return;
                 }
                 studentTableBody.innerHTML =
-                    '<tr><td colspan="5">Could not load students. Please try again.</td></tr>';
+                    '<tr><td colspan="5" class="px-4 py-6 text-center text-red-600">Could not load students. Please try again.</td></tr>';
             }
         }
 

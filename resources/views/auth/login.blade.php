@@ -1,42 +1,25 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    {{-- Paste the same CSS/@vite lines that your other pages use here --}}
-</head>
-<body>
-    <x-navbar />
+<x-layouts.app title="Login">
+    <div class="flex min-h-[60vh] items-center justify-center">
+        <div class="w-full max-w-md rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+            <h1 class="mb-6 text-2xl font-semibold text-gray-900">Login</h1>
 
-    <main>
-        <h1>Login</h1>
+            <form method="POST" action="{{ url('/login') }}">
+                @csrf
 
-        <form method="POST" action="{{ url('/login') }}">
-            @csrf
+                <x-form-input name="email" label="Email" type="email" />
 
-            <div>
-                <label for="email">Email</label>
-                <input type="email" name="email" id="email" value="{{ old('email') }}">
-                @error('email')
-                    <p style="color:red">{{ $message }}</p>
-                @enderror
-            </div>
+                <x-form-input name="password" label="Password" type="password" />
 
-            <div>
-                <label for="password">Password</label>
-                <input type="password" name="password" id="password">
-                @error('password')
-                    <p style="color:red">{{ $message }}</p>
-                @enderror
-            </div>
+                <button type="submit"
+                        class="mt-2 inline-flex w-full cursor-pointer items-center justify-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                    Login
+                </button>
+            </form>
 
-            <button type="submit">Login</button>
-        </form>
-
-        <p>No account? <a href="{{ url('/register') }}">Register here</a></p>
-    </main>
-
-    <x-footer />
-</body>
-</html>
+            <p class="mt-4 text-center text-sm text-gray-600">
+                No account?
+                <a href="{{ url('/register') }}" class="font-medium text-blue-600 hover:text-blue-800 hover:underline">Register here</a>
+            </p>
+        </div>
+    </div>
+</x-layouts.app>
